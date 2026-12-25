@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172d27">
+<title>A little something for Marina</title>
+<style>
+:root{--forest:#172d27;--forest2:#243d34;--cream:#fbf4e7;--gold:#d8b779;--rose:#b87578;--ink:#27372f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 38%,#345347 0,#1d382f 40%,#12241f 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;display:grid;place-items:center;overflow-x:hidden;padding:24px}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff8e9;opacity:.65;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(260deg)}}
+.stage{width:min(680px,100%);text-align:center;position:relative;z-index:1}
+.kicker{font:11px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.34em;color:#e1c994;margin-bottom:22px}
+h1{font-weight:normal;font-size:clamp(38px,8vw,68px);line-height:1.08;margin:0 0 14px;text-shadow:0 4px 30px #071711}
+.subtitle{font-style:italic;color:#e7ddca;font-size:18px;margin:0 auto 35px}
+.envelope-wrap{height:270px;display:grid;place-items:center;margin:0 auto 24px;perspective:1000px}
+.envelope{width:min(330px,80vw);height:205px;position:relative;cursor:pointer;filter:drop-shadow(0 18px 28px #08161088);transition:transform .35s}
+.envelope:hover{transform:translateY(-7px) scale(1.025)}
+.env-body{position:absolute;inset:0;background:linear-gradient(145deg,#f8edda,#e5d3b7);border:1px solid #d6bb8b;border-radius:4px;overflow:hidden}
+.env-body:before,.env-body:after{content:"";position:absolute;inset:0}
+.env-body:before{background:linear-gradient(32deg,transparent 49.5%,#d6c09d 50%,transparent 50.5%),linear-gradient(-32deg,transparent 49.5%,#d6c09d 50%,transparent 50.5%)}
+.env-flap{position:absolute;left:0;top:0;width:100%;height:58%;background:linear-gradient(145deg,#fdf4e5,#e8d8bd);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .85s cubic-bezier(.2,.7,.2,1);z-index:4;border-top:1px solid #d3bb91}
+.seal{position:absolute;z-index:5;left:50%;top:53%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d99b9a,#874b52 75%);border:2px solid #e8c7a1;color:#fff0d9;font-size:25px;box-shadow:0 3px 9px #5b303b66;transition:opacity .3s}
+.letter-peek{position:absolute;z-index:2;left:8%;right:8%;bottom:12px;height:150px;background:#fff9ee;color:#8a5557;padding:20px 12px;font-style:italic;font-size:17px;box-shadow:0 0 12px #8b765455;transition:transform .8s .1s}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .seal{opacity:0}
+.envelope.open .letter-peek{transform:translateY(-105px)}
+.prompt{font:12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.23em;color:#e4cfaa;margin-top:10px}
+.cta{border:1px solid var(--gold);background:linear-gradient(135deg,#f4e4c6,#d9bd8e);color:#25372e;padding:15px 27px;border-radius:2px;font:12px Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em;cursor:pointer;box-shadow:0 8px 24px #07161055;transition:all .25s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 12px 30px #07161088}
+.hint{font-style:italic;color:#d5cbb8;font-size:14px;margin-top:18px}
+#letter{display:none;max-width:720px;margin:50px auto 20px;background:var(--cream);color:var(--ink);padding:clamp(28px,7vw,65px);border:1px solid var(--gold);box-shadow:0 22px 65px #07161099;text-align:left;animation:appear .9s ease both}
+#letter.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.ornament{text-align:center;color:#a77b4e;letter-spacing:.4em;margin-bottom:22px}
+.letter-kicker{text-align:center;color:#8b535a;text-transform:uppercase;letter-spacing:.24em;font:10px Arial,sans-serif}
+#letter h2{text-align:center;font-weight:normal;font-size:clamp(34px,6vw,51px);margin:12px 0;color:#294036}
+.dek{text-align:center;font-style:italic;color:#817466;margin:0 0 28px}
+.rule{height:1px;background:#c8ad7c;width:90px;margin:0 auto 30px}
+.prose{font-size:18px;line-height:1.9}
+.prose p{margin:0 0 19px}
+.prose .salute{font-size:24px;font-style:italic;color:#92565c}
+.verse{border-left:2px solid #bd9b65;border-right:2px solid #bd9b65;text-align:center;padding:17px 14px;margin:28px 0;color:#89535a;font-style:italic;font-size:19px;line-height:1.65}
+.sign{text-align:right;color:#8d535a;font-style:italic;margin-top:28px}
+.sign strong{display:block;font-size:34px;color:#294036;font-weight:normal;margin-top:4px}
+footer{text-align:center;color:#d9c9ac;font-size:13px;font-style:italic;margin-top:28px}
+@media(max-width:520px){.envelope-wrap{height:245px}.prose{font-size:17px}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<main class="stage">
+  <div class="kicker">A Christmas keepsake · December 25</div>
+  <h1>A letter for Marina</h1>
+  <p class="subtitle">Some words are too precious to leave unopened.</p>
+
+  <div class="envelope-wrap">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the Christmas letter">
+      <div class="env-body"></div>
+      <div class="letter-peek">For my dearest Marina<br><span style="font-size:13px">a few words from my heart</span></div>
+      <div class="env-flap"></div>
+      <div class="seal">❦</div>
+    </div>
+  </div>
+  <button class="cta" id="openBtn">Click here, my love</button>
+  <div class="prompt">✧ &nbsp; To open your Christmas letter &nbsp; ✧</div>
+  <p class="hint">A little winter magic, sealed with all my love.</p>
+
+  <article id="letter">
+    <div class="ornament">❧ &nbsp; ✦ &nbsp; ❧</div>
+    <div class="letter-kicker">For my favorite chapter</div>
+    <h2>To My Marina</h2>
+    <p class="dek">For our second Christmas, and all the seasons still to come</p>
+    <div class="rule"></div>
+    <div class="prose">
+      <p class="salute">My love,</p>
+      <p>Merry Christmas, and a beautiful New Year to you, my heart.</p>
+      <p>Here we are, celebrating our second Christmas and welcoming another year side by side. When I look back at how far we have travelled together, I cannot help but feel grateful for every chapter behind us—and excited for every page still waiting to be written. We have come so far, my love, and I know our story has so much more beauty ahead.</p>
+      <p>I love you with all that I am. I am endlessly thankful for you, for your heart, for your patience, and for every little and meaningful thing you have ever done for me. You have brought a kind of warmth into my life that even the brightest Christmas lights could never quite capture.</p>
+      <div class="verse">May the year ahead bring us infinite peace, a love that keeps growing, joy in the smallest moments, academic triumphs, and beautiful opportunities for us both.</div>
+      <p>And whenever life turns a difficult page, whenever the road feels uncertain or the world places another obstacle before us, remember this: I will keep choosing you. Not only on the easy days, but through every season, every challenge, and every chapter still to come. My heart is with you, and I look forward to building a future filled with memories, laughter, and dreams fulfilled.</p>
+      <p>May this Christmas be gentle with your heart, and may the New Year be kind to everything you hope to become. If our story has taught me anything, it is that the greatest gift is not found beneath a tree—it is found in having you beside me.</p>
+      <div class="sign">Yours, through every season,<strong>Shaan</strong></div>
+    </div>
+    <div class="ornament" style="margin-top:35px;margin-bottom:0">❦</div>
+  </article>
+  <footer>“Some stories are written in ink; ours is written in every moment we choose each other.”</footer>
+</main>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<34;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%3===0?'✧':'❄';f.style.left=(Math.random()*100)+'%';f.style.animationDuration=(10+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*20)+'s';f.style.fontSize=(9+Math.random()*12)+'px';snow.appendChild(f);}
+const envelope=document.getElementById('envelope'),button=document.getElementById('openBtn'),letter=document.getElementById('letter');
+function openLetter(){envelope.classList.add('open');button.textContent='Your letter is opening…';button.disabled=true;setTimeout(()=>{letter.classList.add('show');button.textContent='With all my love, Marina';letter.scrollIntoView({behavior:'smooth',block:'start'});},850);}
+button.addEventListener('click',openLetter);
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+</script>
+</body>
+</html>
